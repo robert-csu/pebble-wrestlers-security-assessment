@@ -1,0 +1,41 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\rwone\AppData\Local\Programs\Python\Python311\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\rwone\OneDrive\Desktop\CS 456\pebble-wrestlers-security-assessment
+plugins: anyio-4.12.1
+collecting ... collected 3 items
+
+tests/session_timeout.py::test_control_fresh_token_accepted [16:20:07] logged in
+[16:20:07] GET / -> 200  accepted=True
+PASSED
+tests/session_timeout.py::test_idle_token_rejected_after_ttl [16:20:08] logged in
+[16:20:08] idling 185s...
+[16:23:13] GET / -> 303 /login accepted=False
+PASSED
+tests/session_timeout.py::test_active_user_stays_logged_in [16:23:13] logged in
+[16:23:43] GET / -> 200  accepted=True
+[16:24:13] GET / -> 200  accepted=True
+[16:24:43] GET / -> 200  accepted=True
+[16:25:13] GET / -> 200  accepted=True
+[16:25:43] GET / -> 200  accepted=True
+[16:26:13] GET / -> 303 /login accepted=False
+FAILED
+
+================================== FAILURES ===================================
+______________________ test_active_user_stays_logged_in _______________________
+
+    def test_active_user_stays_logged_in():
+        token = login()
+        start = time.time()
+        while time.time() - start < TTL + 30:
+            time.sleep(30)
+            still_in = is_logged_in(token)
+            elapsed = time.time() - start
+>           assert still_in, f"Active user logged out after {elapsed:.0f}s despite a request every 30s"
+E           AssertionError: Active user logged out after 180s despite a request every 30s
+E           assert False
+
+tests\session_timeout.py:48: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/session_timeout.py::test_active_user_stays_logged_in - Assertion...
+=================== 1 failed, 2 passed in 366.02s (0:06:06) ===================
