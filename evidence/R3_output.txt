@@ -1,0 +1,20 @@
+=========================================================== test session starts ============================================================
+platform darwin -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/dacovney/pebble-wrestlers-security-assessment/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/dacovney/pebble-wrestlers-security-assessment
+collected 3 items                                                                                                                          
+
+tests/R3_password_length.py::test_password_below_12_characters_is_rejected 
+11-character password -> HTTP 400
+Response contains minimum-length message: True
+PASSED
+tests/R3_password_length.py::test_password_exactly_12_characters_is_accepted 
+12-character password -> HTTP 303
+Redirect location: /
+PASSED
+tests/R3_password_length.py::test_password_above_12_characters_is_accepted 
+13-character password -> HTTP 303
+Redirect location: /
+PASSED
+
+============================================================ 3 passed in 0.73s ===========================================================
