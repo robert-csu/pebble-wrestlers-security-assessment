@@ -1,7 +1,7 @@
-"""
-The session store removes the session token after 180 s of inactivity
-Run: pytest tests/test_R1_session_timeout.py -v -s (takes like 7 minutes)
-"""
+
+# The session store removes the session token after 180 s of inactivity
+# Run: pytest tests/R1_session_timeout.py -v -s (takes like 7 minutes)
+
 
 import time
 import requests

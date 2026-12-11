@@ -1,0 +1,29 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\rwone\AppData\Local\Programs\Python\Python311\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\rwone\OneDrive\Desktop\CS 456\pebble-wrestlers-security-assessment
+plugins: anyio-4.12.1
+collecting ... collected 1 item
+
+tests/F1_cookie_flag.py::test_session_cookie_flags Set-Cookie: todo-session=WbizCf9FVFd9fuDM19hB4TSFJjTfFsSfww8O5_kEfE4; HttpOnly; SameSite=Lax; Path=/; Max-Age=180
+FAILED
+
+================================== FAILURES ===================================
+__________________________ test_session_cookie_flags __________________________
+
+    def test_session_cookie_flags():
+        resp = requests.post(f"{BASE}/login", data={"username": USERNAME, "password": PASSWORD}, allow_redirects=False)
+        assert resp.status_code == 303 and resp.headers.get("Location") == "/", f"Login failed (HTTP {resp.status_code}, Location={resp.headers.get('Location')})"
+        set_cookie = resp.headers.get("Set-Cookie", "")
+        print("Set-Cookie:", set_cookie)
+        lower_cookie = set_cookie.lower()
+        assert "httponly" in lower_cookie, "Missing HttpOnly flag on session cookie"
+        assert "samesite" in lower_cookie, "Missing SameSite flag on session cookie"
+>       assert "secure" in lower_cookie, "Missing Secure flag on session cookie"
+E       AssertionError: Missing Secure flag on session cookie
+E       assert 'secure' in 'todo-session=wbizcf9fvfd9fudm19hb4tsfjjtffssfww8o5_kefe4; httponly; samesite=lax; path=/; max-age=180'
+
+tests\F1_cookie_flag.py:19: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/F1_cookie_flag.py::test_session_cookie_flags - AssertionError: M...
+============================== 1 failed in 0.38s ==============================
