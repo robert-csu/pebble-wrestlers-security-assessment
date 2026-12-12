@@ -1,0 +1,50 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /tmp/mp22/work
+plugins: anyio-4.15.1
+collecting ... collected 17 items
+
+tests/R4_sql_injection.py::test_control_valid_login_succeeds
+Control login TeaLover -> HTTP 303, Location: /
+PASSED
+tests/R4_sql_injection.py::test_sqli_in_username_is_rejected[admin' --] "username=admin' --"                                    -> HTTP 401, Set-Cookie: no
+PASSED
+tests/R4_sql_injection.py::test_sqli_in_username_is_rejected[admin'/*] "username=admin'/*"                                     -> HTTP 401, Set-Cookie: no
+PASSED
+tests/R4_sql_injection.py::test_sqli_in_username_is_rejected[' OR '1'='1] "username=' OR '1'='1"                                  -> HTTP 401, Set-Cookie: no
+PASSED
+tests/R4_sql_injection.py::test_sqli_in_username_is_rejected[' OR '1'='1' --] "username=' OR '1'='1' --"                              -> HTTP 401, Set-Cookie: no
+PASSED
+tests/R4_sql_injection.py::test_sqli_in_username_is_rejected[' OR 1=1 --] "username=' OR 1=1 --"                                  -> HTTP 401, Set-Cookie: no
+PASSED
+tests/R4_sql_injection.py::test_sqli_in_username_is_rejected[" OR ""="] 'username=" OR ""="'                                    -> HTTP 401, Set-Cookie: no
+PASSED
+tests/R4_sql_injection.py::test_sqli_in_username_is_rejected[admin' OR 'x'='x] "username=admin' OR 'x'='x"                             -> HTTP 401, Set-Cookie: no
+PASSED
+tests/R4_sql_injection.py::test_sqli_in_username_is_rejected[' UNION SELECT 1,'admin','00','00',1 --] "username=' UNION SELECT 1,'admin','00','00',1 --"      -> HTTP 401, Set-Cookie: no
+PASSED
+tests/R4_sql_injection.py::test_sqli_in_username_is_rejected['; DROP TABLE users; --] "username='; DROP TABLE users; --"                      -> HTTP 401, Set-Cookie: no
+PASSED
+tests/R4_sql_injection.py::test_sqli_in_password_is_rejected[' OR '1'='1] "password=' OR '1'='1"                                  -> HTTP 401, Set-Cookie: no
+PASSED
+tests/R4_sql_injection.py::test_sqli_in_password_is_rejected[' OR '1'='1' --] "password=' OR '1'='1' --"                              -> HTTP 401, Set-Cookie: no
+PASSED
+tests/R4_sql_injection.py::test_sqli_in_password_is_rejected[anything' OR 'x'='x] "password=anything' OR 'x'='x"                          -> HTTP 401, Set-Cookie: no
+PASSED
+tests/R4_sql_injection.py::test_boolean_blind_responses_are_identical
+TRUE condition  -> HTTP 401, 2315 bytes
+FALSE condition -> HTTP 401, 2315 bytes
+PASSED
+tests/R4_sql_injection.py::test_users_table_survives_drop_payload
+Login after DROP TABLE payload -> HTTP 303
+PASSED
+tests/R4_sql_injection.py::test_register_rejects_injection_username
+Register with injection username -> HTTP 400
+PASSED
+tests/R4_sql_injection.py::test_static_no_string_built_sql
+execute()/executescript() calls found: 20
+f-string SQL: 0, concatenated/format SQL: 0
+PASSED
+
+============================== 17 passed in 1.79s ==============================
