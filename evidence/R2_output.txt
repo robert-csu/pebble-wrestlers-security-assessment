@@ -1,0 +1,10 @@
+============================================ test session starts =============================================
+platform linux -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- /home/phntm/Projects/miniconda3/envs/security/bin/python
+cachedir: .pytest_cache
+rootdir: /home/phntm/Projects/CS_456/pebble-wrestlers-security-assessment
+collected 1 item
+
+tests/R2_logout.py::test_token_after_logout replay GET / -> 303 /login
+PASSED
+
+============================================= 1 passed in 0.14s ==============================================
